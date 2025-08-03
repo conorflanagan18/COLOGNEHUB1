@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Best Cologne Finder</title>
+<style>
+    body {
+      background-color: #121212;
+      color: #f5f5f5;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      text-align: center;
+      padding: 2rem;
+      background: #1f1f1f;
+      border-bottom: 3px solid #3f3f3f;
+    }
+    header h1 {
+      font-size: 2.5rem;
+      color: #ffcc00;
+    }
+    #searchBox {
+      width: 60%;
+      padding: 0.7rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      margin-top: 1rem;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      padding: 2rem;
+    }
+    .card {
+      background: #1e1e1e;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: scale(1.03);
+    }
+    .card h2 {
+      color: #ffcc00;
+      font-size: 1.4rem;
+    }
+    .card p {
+      margin: 0.3rem 0;
+    }
+    .rating {
+      color: #00e676;
+    }
+    .price {
+      color: #29b6f6;
+      font-weight: bold;
+    }
+    .buy-btn {
+      display: inline-block;
+      margin-top: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: #ff5722;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+    .buy-btn:hover {
+      background: #e64a19;
+    }
+  </style>
+</head>
+<body>
+<header>
+<h1>🔥 Best Cologne Finder 🔍</h1>
+<input id="searchBox" placeholder="Search for a cologne..." type="text"/>
+</header>
+<div class="container" id="cologneContainer"></div>
+<script>
+    const data = [
+  {
+    "Product Name": "YSL La Nuit de L\u2019Homme",
+    "Approx. Price": "$179",
+    "Scent Description": "Cardamom, cedar, lavender; sensual evening wear scent.",
+    "Longevity": "7/10",
+    "Projection": "7/10",
+    "Scent Type": "Spicy/Woody/Aromatic",
+    "Rating": 4.6,
+    "Affiliate Link": "https://amzn.to/44Us9QO"
+  },
+  {
+    "Product Name": "Armani Acqua di Gi\u00f2 Profumo",
+    "Approx. Price": "$110",
+    "Scent Description": "Fresh citrus and aquatic notes; classic everyday fragrance.",
+    "Longevity": "8/10",
+    "Projection": "7/10",
+    "Scent Type": "Fresh/Aquatic/Citrus",
+    "Rating": 4.7,
+    "Affiliate Link": "https://amzn.to/3HeKmPZ"
+  },
+  {
+    "Product Name": "Paco Rabanne 1 Million Parfum",
+    "Approx. Price": "$90",
+    "Scent Description": "Spicy leather and amber; bold and attention-grabbing.",
+    "Longevity": "8/10",
+    "Projection": "9/10",
+    "Scent Type": "Leather/Amber/Spicy",
+    "Rating": 4.5,
+    "Affiliate Link": "https://amzn.to/41kmgdp"
+  },
+  {
+    "Product Name": "Versace Eros EDP",
+    "Approx. Price": "$78",
+    "Scent Description": "Mint, green apple, vanilla; sweet, fresh, and powerful.",
+    "Longevity": "8/10",
+    "Projection": "8/10",
+    "Scent Type": "Fresh/Sweet/Aromatic",
+    "Rating": 4.6,
+    "Affiliate Link": "https://amzn.to/4ofLiUM"
+  },
+  {
+    "Product Name": "Le Labo Santal 33",
+    "Approx. Price": "$240",
+    "Scent Description": "Sandalwood, cardamom, iris; iconic unisex woody scent.",
+    "Longevity": "9/10",
+    "Projection": "7/10",
+    "Scent Type": "Woody/Spicy/Aromatic",
+    "Rating": 4.7,
+    "Affiliate Link": "https://amzn.to/4mmpoO7"
+  },
+  {
+    "Product Name": "Maison Francis Kurkdjian Oud Satin Mood",
+    "Approx. Price": "$290",
+    "Scent Description": "Floral\u2011oud with rose, vanilla, benzoin, violet, and soft oud.",
+    "Longevity": "8.5/10",
+    "Projection": "9.5/10",
+    "Scent Type": "Floral/Sweet/Oud",
+    "Rating": 4.8,
+    "Affiliate Link": "https://amzn.to/4fihaEf"
+  },
+  {
+    "Product Name": "Byredo Gypsy Water",
+    "Approx. Price": "$200",
+    "Scent Description": "Fresh woods and citrus with soft, earthy warmth.",
+    "Longevity": "6.5/10",
+    "Projection": "6/10",
+    "Scent Type": "Woody/Spicy/Aromatic",
+    "Rating": 4.2,
+    "Affiliate Link": "https://amzn.to/458B6op"
+  },
+  {
+    "Product Name": "Amouage Interlude Man",
+    "Approx. Price": "$380",
+    "Scent Description": "Smoky incense and amber with rich oud and spice.",
+    "Longevity": "9.5/10",
+    "Projection": "9/10",
+    "Scent Type": "Smoky/Resinous/Woody",
+    "Rating": 4.9,
+    "Affiliate Link": "https://amzn.to/4l9vUXo"
+  },
+  {
+    "Product Name": "Parfums de Marly Layton",
+    "Approx. Price": "$290",
+    "Scent Description": "Sweet apple and vanilla with warm spice and woods.",
+    "Longevity": "9/10",
+    "Projection": "9.5/10",
+    "Scent Type": "Sweet/Spicy/Fruity",
+    "Rating": 4.8,
+    "Affiliate Link": "https://amzn.to/3U4e4Kv"
+  },
+  {
+    "Product Name": "Initio Parfums Oud for Greatness",
+    "Approx. Price": "$435",
+    "Scent Description": "Powerful oud with patchouli and musk.",
+    "Longevity": "9.5/10",
+    "Projection": "8.5/10",
+    "Scent Type": "Woody/Spicy/Aromatic",
+    "Rating": 4.9,
+    "Affiliate Link": "https://amzn.to/4okbqhC"
+  },
+  {
+    "Product Name": "Dior Sauvage Elixir",
+    "Approx. Price": "$200",
+    "Scent Description": "Spicy grapefruit & lavender with rich woods; intense and long-lasting.",
+    "Longevity": "9/10",
+    "Projection": "9/10",
+    "Scent Type": "Spicy/Woody/Fresh",
+    "Affiliate Link": "https://amzn.to/3ISibXE",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Creed Aventus",
+    "Approx. Price": "$510",
+    "Scent Description": "Pineapple, bergamot, smoky birch; bold and masculine signature scent.",
+    "Longevity": "8/10",
+    "Projection": "8/10",
+    "Scent Type": "Fruity/Woody/Smoky",
+    "Affiliate Link": "https://amzn.to/4mh9QuN",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Bleu de Chanel",
+    "Approx. Price": "$173",
+    "Scent Description": "Citrus, ginger, cedar; versatile and elegant woody-aromatic.",
+    "Longevity": "7/10",
+    "Projection": "7/10",
+    "Scent Type": "Citrus/Woody/Aromatic",
+    "Affiliate Link": "https://amzn.to/4moVR6l",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Tom Ford Oud Wood",
+    "Approx. Price": "$250",
+    "Scent Description": "Deep oud, spice, vanilla; luxurious oriental woody scent.",
+    "Longevity": "9/10",
+    "Projection": "8/10",
+    "Scent Type": "Woody/Oriental/Spicy",
+    "Affiliate Link": "https://amzn.to/4lpx1CF",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Baccarat Rouge 540",
+    "Approx. Price": "$350",
+    "Scent Description": "Amber, saffron, cedar; radiant unisex signature scent.",
+    "Longevity": "10/10",
+    "Projection": "8/10",
+    "Scent Type": "Amber/Floral/Woody",
+    "Affiliate Link": "https://amzn.to/4lgEh3G",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "YSL La Nuit de L\u2019Homme",
+    "Approx. Price": "$179",
+    "Scent Description": "Cardamom, cedar, lavender; sensual evening wear scent.",
+    "Longevity": "7/10",
+    "Projection": "7/10",
+    "Scent Type": "Spicy/Woody/Aromatic",
+    "Affiliate Link": "https://amzn.to/44Us9QO",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Armani Acqua di Gi\u00f2 Profumo",
+    "Approx. Price": "$110",
+    "Scent Description": "Fresh citrus and aquatic notes; classic everyday fragrance.",
+    "Longevity": "8/10",
+    "Projection": "7/10",
+    "Scent Type": "Fresh/Aquatic/Citrus",
+    "Affiliate Link": "https://amzn.to/3HeKmPZ",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Paco Rabanne 1 Million Parfum",
+    "Approx. Price": "$90",
+    "Scent Description": "Spicy leather and amber; bold and attention-grabbing.",
+    "Longevity": "8/10",
+    "Projection": "9/10",
+    "Scent Type": "Leather/Amber/Spicy",
+    "Affiliate Link": "https://amzn.to/41kmgdp",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Versace Eros EDP",
+    "Approx. Price": "$78",
+    "Scent Description": "Mint, green apple, vanilla; sweet, fresh, and powerful.",
+    "Longevity": "8/10",
+    "Projection": "8/10",
+    "Scent Type": "Fresh/Sweet/Aromatic",
+    "Affiliate Link": "https://amzn.to/4ofLiUM",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Le Labo Santal 33",
+    "Approx. Price": "$240",
+    "Scent Description": "Sandalwood, cardamom, iris; iconic unisex woody scent.",
+    "Longevity": "9/10",
+    "Projection": "7/10",
+    "Scent Type": "Woody/Spicy/Aromatic",
+    "Affiliate Link": "https://amzn.to/4mmpoO7",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Maison Francis Kurkdjian Oud Satin Mood",
+    "Approx. Price": "290$",
+    "Scent Description": "floral\u2011oud fragrance built around rose, vanilla, benzoin, and violet, underpinned by a soft oud accord",
+    "Longevity": "8.5/10",
+    "Projection": "9.5/10",
+    "Scent Type": "Floral/Sweet/Oud",
+    "Affiliate Link": "https://amzn.to/4fihaEf",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Byredo Gypsy Water",
+    "Approx. Price": "200$",
+    "Scent Description": "Fresh woods and citrus with soft, earthy warmth.",
+    "Longevity": "6.5/10",
+    "Projection": "2025-10-07 00:00:00",
+    "Scent Type": "Woody/Spicy/Aromatic",
+    "Affiliate Link": "https://amzn.to/458B6op",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Amouage Interlude Man",
+    "Approx. Price": "380$",
+    "Scent Description": "Smoky incense and amber with rich oud and spice.",
+    "Longevity": "2025-10-10 00:00:00",
+    "Projection": "2025-10-10 00:00:00",
+    "Scent Type": "Smoky/Resinous/Woody",
+    "Affiliate Link": "https://amzn.to/4l9vUXo",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Parfums de Marly Layton",
+    "Approx. Price": "290$",
+    "Scent Description": "Sweet apple and vanilla with warm spice and woods.",
+    "Longevity": "2025-10-09 00:00:00",
+    "Projection": "9.5/10",
+    "Scent Type": "\nSweet/Spicy/Fruity",
+    "Affiliate Link": "https://amzn.to/3U4e4Kv",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Initio Parfums Oud for Greatness",
+    "Approx. Price": "435$",
+    "Scent Description": "Scarcely highlighted by Patchouli and Musk.",
+    "Longevity": "2025-10-09 00:00:00",
+    "Projection": "8.5/10",
+    "Scent Type": "Woody/Spicy/Aromatic",
+    "Affiliate Link": "https://amzn.to/4okbqhC",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Roja Elysium",
+    "Approx. Price": "365$",
+    "Scent Description": "A fresh, citrusy scent with aromatic herbs, soft woods, and musky undertones",
+    "Longevity": "2025-10-07 00:00:00",
+    "Projection": "6.5/10",
+    "Scent Type": "Fresh/Citrus/Aromatic",
+    "Affiliate Link": "https://amzn.to/4fgELFh",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Acqua di Parma Colonia",
+    "Approx. Price": "90$",
+    "Scent Description": "Classic citrus, light herbs, and clean musky woods.",
+    "Longevity": "2025-10-05 00:00:00",
+    "Projection": "8/10",
+    "Scent Type": "Citrus/Fresh/Soapy",
+    "Affiliate Link": "https://amzn.to/4lTXXv4",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Prada L'Homme Intense",
+    "Approx. Price": "82$",
+    "Scent Description": "Powdery iris with amber, leather, and smooth woods.",
+    "Longevity": "8/10",
+    "Projection": "8.5/10",
+    "Scent Type": "Powdery/Amber/Leather",
+    "Affiliate Link": "https://amzn.to/4mGfbML",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Chanel Egoiste Platinum",
+    "Approx. Price": "167$",
+    "Scent Description": "Sharp citrus and herbs over mossy, musky woods.",
+    "Longevity": "8/10",
+    "Projection": "2025-10-07 00:00:00",
+    "Scent Type": "Fresh/Green/Aromatic",
+    "Affiliate Link": "https://amzn.to/41n6rTc",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Herm\u00e8s Terre d\u2019Herm\u00e8s",
+    "Approx. Price": "111$",
+    "Scent Description": "Earthy orange with dry vetiver and mineral woods.",
+    "Longevity": "8/10",
+    "Projection": "8/10",
+    "Scent Type": " Citrus/Woody/Earthy",
+    "Affiliate Link": "https://amzn.to/4m5WFx2",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Giorgio Armani Code Profumo",
+    "Approx. Price": "110$",
+    "Scent Description": "Warm tonka and amber with sweet spice and leather.",
+    "Longevity": "9.5/10",
+    "Projection": "2025-10-09 00:00:00",
+    "Scent Type": "Sweet/Amber/Spicy",
+    "Affiliate Link": "https://amzn.to/4fhq2tY",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Montblanc Explorer",
+    "Approx. Price": "125$",
+    "Scent Description": "Fresh bergamot with woody ambroxan and subtle leather.",
+    "Longevity": "8/10",
+    "Projection": "6.5/10",
+    "Scent Type": " Fresh/Woody/Ambroxan",
+    "Affiliate Link": "https://amzn.to/459wRcb",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Azzaro Wanted by Night",
+    "Approx. Price": "135$",
+    "Scent Description": "Warm cinnamon and tobacco with sweet woods and spice.",
+    "Longevity": "8/10",
+    "Projection": "2025-10-09 00:00:00",
+    "Scent Type": "Sweet/Spicy/Woody",
+    "Affiliate Link": "https://amzn.to/4msl4wV",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Mugler A*Men Pure Malt",
+    "Approx. Price": "115$",
+    "Scent Description": "Boozy whiskey, sweet malt, and smoky vanilla.",
+    "Longevity": "8/10",
+    "Projection": "8/10",
+    "Scent Type": "Boozy/Sweet/Warm",
+    "Affiliate Link": "https://amzn.to/4ogidsk",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Jean Paul Gaultier Le Male Le Parfum",
+    "Approx. Price": "99$",
+    "Scent Description": "Sweet vanilla and lavender with warm spice and woods.\n",
+    "Longevity": "2025-10-09 00:00:00",
+    "Projection": "9.5/10",
+    "Scent Type": "Sweet/Spicy/Amber",
+    "Affiliate Link": "https://amzn.to/450ly7C",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Dolce & Gabbana The One EDP",
+    "Approx. Price": "166$",
+    "Scent Description": "\nWarm tobacco, sweet amber, and spicy ginger.",
+    "Longevity": "8.5/10",
+    "Projection": "7.5/10",
+    "Scent Type": "Warm/Spicy/Amber",
+    "Affiliate Link": "https://amzn.to/4ogSEYi",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Bvlgari Man in Black",
+    "Approx. Price": "87$",
+    "Scent Description": "Spicy rum, leather, and warm amber woods.",
+    "Longevity": "8.5/10",
+    "Projection": "8/10",
+    "Scent Type": "Spicy/Woody/Amber",
+    "Affiliate Link": "https://amzn.to/4oh7jmk",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Mancera Cedrat Boise",
+    "Approx. Price": "190$",
+    "Scent Description": "Bright citrus with fruity woods, leather, and musky vanilla.",
+    "Longevity": "2025-10-09 00:00:00",
+    "Projection": "8/10",
+    "Scent Type": "Citrus/Woody/Fruity",
+    "Affiliate Link": "https://amzn.to/4fe60QR",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Memo Irish Leather",
+    "Approx. Price": "340$",
+    "Scent Description": "Green juniper and leather with fresh herbs and smoky woods.",
+    "Longevity": "2025-10-09 00:00:00",
+    "Projection": "9.5/10",
+    "Scent Type": "Green/Leathery/Aromatic",
+    "Affiliate Link": "https://amzn.to/417CHKf",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Diptyque Philosykos",
+    "Approx. Price": "105$",
+    "Scent Description": "Creamy fig with green leaves and soft woody notes.",
+    "Longevity": "6.5/10",
+    "Projection": "2025-10-07 00:00:00",
+    "Scent Type": "Green/Fruity/Woody",
+    "Affiliate Link": "https://amzn.to/454J81u",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Creed Green Irish Tweed",
+    "Approx. Price": "405$",
+    "Scent Description": "Fresh green herbs with violet leaf, iris, and smooth woods.",
+    "Longevity": "2025-10-09 00:00:00",
+    "Projection": "8/10",
+    "Scent Type": "Green/Fresh/Woody",
+    "Affiliate Link": "https://amzn.to/40JEPrl",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Carolina Herrera Bad Boy",
+    "Approx. Price": "87$",
+    "Scent Description": "Sweet tonka and cocoa with warm spice and amber woods.",
+    "Longevity": "2025-10-07 00:00:00",
+    "Projection": "2025-10-07 00:00:00",
+    "Scent Type": "Sweet/Spicy/Warm",
+    "Affiliate Link": "https://amzn.to/4lSxxK5",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Nishane Hacivat",
+    "Approx. Price": "165$",
+    "Scent Description": "Bright pineapple and citrus with earthy oakmoss, cedar, and patchouli\u2014a bold, fresh\u2011woody chypre.",
+    "Longevity": "2025-10-10 00:00:00",
+    "Projection": "2025-10-10 00:00:00",
+    "Scent Type": "Fruity/Woody/Mossy",
+    "Affiliate Link": "https://amzn.to/3H5NVrO",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Xerjoff Naxos",
+    "Approx. Price": "270$",
+    "Scent Description": "Rich honey and tobacco with lavender, cashmere, vanilla, and a bright citrus-lavender opening.",
+    "Longevity": "9.5/10",
+    "Projection": "2025-10-10 00:00:00",
+    "Scent Type": " Gourmand/Woody/Spicy",
+    "Affiliate Link": "https://amzn.to/4l7YR5Y",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Zara Vibrant Leather",
+    "Approx. Price": "64$",
+    "Scent Description": "Fruity citrus with light bamboo and subtle suede\u2011like leather dryness.",
+    "Longevity": "2025-10-04 00:00:00",
+    "Projection": "2025-10-05 00:00:00",
+    "Scent Type": "Fresh/Fruity/Soft\u2011Leather",
+    "Affiliate Link": "https://amzn.to/47c3pVF",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Bentley for Men Intense",
+    "Approx. Price": "30$",
+    "Scent Description": "Warm rum and leather with rich spices, incense, and a woody sweetness.",
+    "Longevity": "2025-10-09 00:00:00",
+    "Projection": "8/10",
+    "Scent Type": " Boozy/Spicy/Leathery",
+    "Affiliate Link": "https://amzn.to/4la6QQ9",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Coach for Men",
+    "Approx. Price": "85$",
+    "Scent Description": "Fresh citrus and pear with spicy cardamom and smooth suede.",
+    "Longevity": "6.5/10",
+    "Projection": "2025-10-07 00:00:00",
+    "Scent Type": "Citrus/Fresh/Woody",
+    "Affiliate Link": "https://amzn.to/3UDup8X",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Abercrombie & Fitch Fierce",
+    "Approx. Price": "76$",
+    "Scent Description": "A bold blend of lemon, fir, and musk with subtle floral and woody undertones",
+    "Longevity": "8/10",
+    "Projection": "2025-10-07 00:00:00",
+    "Scent Type": "Citrus/Fresh/Woody",
+    "Affiliate Link": "https://amzn.to/44VCIDd",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "John Varvatos Vintage",
+    "Approx. Price": "115$",
+    "Scent Description": "A refined blend of tobacco, leather, and aromatic herbs with a touch of sweetness",
+    "Longevity": "6.5/10",
+    "Projection": "6.5/10",
+    "Scent Type": "Tobacco/Leather/Herbal",
+    "Affiliate Link": "https://amzn.to/4fhjWcP",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Burberry Mr. Burberry EDP",
+    "Approx. Price": "165$",
+    "Scent Description": "A warm, woody scent with notes of tarragon",
+    "Longevity": "2025-10-06 00:00:00",
+    "Projection": "2025-10-06 00:00:00",
+    "Scent Type": "Woody/Spicy/Sophisticated",
+    "Affiliate Link": "https://amzn.to/4ofI8Az",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Calvin Klein Eternity Intense",
+    "Approx. Price": "124$",
+    "Scent Description": "Floral and spicy with rose, jasmine, pepper, and vanilla.",
+    "Longevity": "2025-10-06 00:00:00",
+    "Projection": "2025-10-06 00:00:00",
+    "Scent Type": "Floral/Spicy/Sweet",
+    "Affiliate Link": "https://amzn.to/4mrpd49",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Hugo Boss Bottled Intense",
+    "Approx. Price": "158$",
+    "Scent Description": "Rich apple, cinnamon, vanilla with warm woody base.",
+    "Longevity": "8/10",
+    "Projection": "2025-10-07 00:00:00",
+    "Scent Type": "Woody/Spicy/Sweet",
+    "Affiliate Link": "https://amzn.to/4mH0cSL",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Lacoste Blanc",
+    "Approx. Price": "91$",
+    "Scent Description": "Fresh grapefruit, cardamom, rosemary, and cedar.",
+    "Longevity": "2025-10-06 00:00:00",
+    "Projection": "2025-10-05 00:00:00",
+    "Scent Type": "Citrus/Fresh/Floral",
+    "Affiliate Link": "https://amzn.to/4fi5q4O",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Paco Rabanne Invictus",
+    "Approx. Price": "80$",
+    "Scent Description": "Fresh grapefruit, marine notes, and woody amber.",
+    "Longevity": "2025-10-06 00:00:00",
+    "Projection": "2025-10-06 00:00:00",
+    "Scent Type": "Citrus/Fresh/Aquatic",
+    "Affiliate Link": "https://amzn.to/4l49jvi",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Ralph Lauren Polo Blue",
+    "Approx. Price": "80$",
+    "Scent Description": "Crisp aquatic melon and cucumber with herbal basil",
+    "Longevity": "8/10",
+    "Projection": "2025-10-05 00:00:00",
+    "Scent Type": " Fresh/Aquatic/Green",
+    "Affiliate Link": "https://amzn.to/4lOg6dM",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Versace Dylan Blue",
+    "Approx. Price": "48$",
+    "Scent Description": "Zesty citrus and fig over ambroxan, incense, musk",
+    "Longevity": "8/10",
+    "Projection": "8/10",
+    "Scent Type": "Fresh/Woody/Aromatic",
+    "Affiliate Link": "https://amzn.to/47aN6sa",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Givenchy Gentlemen Only",
+    "Approx. Price": "50$",
+    "Scent Description": "Crisp mandarin and pink pepper over cedar, vetiver",
+    "Longevity": "2025-10-06 00:00:00",
+    "Projection": "2025-10-05 00:00:00",
+    "Scent Type": " Woody/Spicy/Aromatic",
+    "Affiliate Link": "https://amzn.to/3JdJPyf",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Issey Miyake L'Eau d'Issey Pour Homme",
+    "Approx. Price": "95$",
+    "Scent Description": "Invigorating yuzu and citrus with aquatic florals, grounded in sandalwood, amber, and musk",
+    "Longevity": "2025-10-07 00:00:00",
+    "Projection": "2025-10-06 00:00:00",
+    "Scent Type": "Citrus/Aquatic/Woody",
+    "Affiliate Link": "https://amzn.to/4lbvGz8",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Kenzo Homme EDP",
+    "Approx. Price": "59$",
+    "Scent Description": "Salty-sea marine top with leather and patchouli depth.",
+    "Longevity": "2025-10-09 00:00:00",
+    "Projection": "8/10",
+    "Scent Type": "Aquatic/Marine/Woody",
+    "Affiliate Link": "https://amzn.to/41mDwi5",
+    "Rating": "4.7"
+  },
+  {
+    "Product Name": "Maison Margiela Jazz Club",
+    "Approx. Price": "94$",
+    "Scent Description": "Boozy rum, tobacco, vanilla, pink pepper, neroli and warm sweet woo",
+    "Longevity": "2025-10-07 00:00:00",
+    "Projection": "8/10",
+    "Scent Type": "Spicy/Boozy/Tobacco",
+    "Affiliate Link": "https://amzn.to/4l2ZJJ5",
+    "Rating": "4.7"
+  }
+];
+
+    const container = document.getElementById('cologneContainer');
+    const searchBox = document.getElementById('searchBox');
+
+    function renderColognes(list) {
+      container.innerHTML = '';
+      list.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <h2>💎 ${item["Product Name"]}</h2>
+          <p class="price">💰 ${item["Approx. Price"]}</p>
+          <p>🌸 ${item["Scent Description"]}</p>
+          <p>⏳ Longevity: ${item["Longevity"]}</p>
+          <p>📢 Projection: ${item["Projection"]}</p>
+          <p>🌿 Type: ${item["Scent Type"]}</p>
+          <p class="rating">⭐ Rating: ${item["Rating"]}</p>
+          <a href="${item["Affiliate Link"]}" class="buy-btn">Buy Now</a>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    renderColognes(data);
+
+    searchBox.addEventListener('input', () => {
+      const term = searchBox.value.toLowerCase();
+      const filtered = data.filter(item => item["Product Name"].toLowerCase().includes(term));
+      renderColognes(filtered);
+    });
+  </script>
+</body>
+</html>
